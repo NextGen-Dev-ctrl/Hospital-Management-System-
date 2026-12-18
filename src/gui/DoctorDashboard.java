@@ -372,7 +372,7 @@ public class DoctorDashboard extends JFrame {
 
                         Connection con = DBconnection.getConnection();
 
-                        String query = "SELECT * FROM patients WHERE doctor_id = ? LIMIT 1";
+                        String query = "SELECT * FROM patients WHERE doctor_id = ? AND completed_at IS NULL LIMIT 1";
 
                         PreparedStatement pst = con.prepareStatement(query);
 
@@ -420,14 +420,9 @@ public class DoctorDashboard extends JFrame {
                                 // INSERT INTO OLD PATIENTS
                                 // ===================================
 
-                                String insertQuery = "INSERT INTO old_patients (" +
-                                                "patient_id, full_name, age, gender, disease," +
-                                                "blood_pressure, weight, temperature, heart_rate," +
-                                                "notes, doctor_id)" +
-                                                " SELECT patient_id, full_name, age, gender, disease," +
-                                                "blood_pressure, weight, temperature, heart_rate," +
-                                                "?, doctor_id " +
-                                                "FROM patients WHERE patient_id = ?";
+                                String insertQuery = "UPDATE patients SET notes = ?, status = 'Completed', completed_at = NOW() "
+                                                +
+                                                "WHERE patient_id = ?";
 
                                 PreparedStatement insertPst = con.prepareStatement(insertQuery);
 
@@ -448,7 +443,7 @@ public class DoctorDashboard extends JFrame {
                                 // ===================================
 
                                 String deleteQuery = "DELETE FROM patients " +
-                                                "WHERE patient_id = ?";
+                                                "WHERE patient_id = ? AND completed_at IS NULL";
 
                                 PreparedStatement deletePst = con.prepareStatement(deleteQuery);
 
@@ -464,7 +459,7 @@ public class DoctorDashboard extends JFrame {
                                                 "WHERE patient_id = (" +
                                                 "SELECT patient_id FROM (" +
                                                 "SELECT patient_id FROM patients " +
-                                                "WHERE status = 'Pending' " +
+                                                "WHERE status = 'Pending' AND completed_at IS NULL " +
                                                 "ORDER BY patient_id ASC " +
                                                 "LIMIT 1" +
                                                 ") temp)";
@@ -591,7 +586,7 @@ public class DoctorDashboard extends JFrame {
                         Connection con = DBconnection.getConnection();
 
                         String query = "SELECT * FROM patients " +
-                                        "WHERE doctor_id = ? " +
+                                        "WHERE doctor_id = ? AND completed_at IS NULL " +
                                         "AND status IN ('Ready','Pending') " +
                                         "ORDER BY " +
                                         "CASE " +
@@ -686,7 +681,7 @@ public class DoctorDashboard extends JFrame {
                         Connection con = DBconnection.getConnection();
 
                         String query = "SELECT * FROM patients " +
-                                        "WHERE doctor_id = ? " +
+                                        "WHERE doctor_id = ? AND completed_at IS NULL " +
                                         "AND status IN ('Ready', 'Pending') " +
                                         "ORDER BY " +
                                         "CASE " +
@@ -935,7 +930,7 @@ public class DoctorDashboard extends JFrame {
                                 Connection con = DBconnection.getConnection();
 
                                 // Check if patient exists and is still in queue
-                                String checkQuery = "SELECT COUNT(*) FROM patients WHERE patient_id = ? AND status != 'Completed'";
+                                String checkQuery = "SELECT COUNT(*) FROM patients WHERE patient_id = ? AND status != 'Completed' AND completed_at IS NULL";
                                 PreparedStatement checkPst = con.prepareStatement(checkQuery);
                                 checkPst.setInt(1, currentPatientId);
                                 ResultSet checkRs = checkPst.executeQuery();
@@ -983,9 +978,13 @@ public class DoctorDashboard extends JFrame {
 
                                         // INSERT PRESCRIPTION
                                         String query = "INSERT INTO prescriptions " +
-                                                        "(patient_id, medicine_name, dosage, frequency, prescribed_by,medicine_type,nurse_status,status) "
+                                                        "(patient_id, medicine_name, dosage, frequency, prescribed_by, nurse_status, status) "
                                                         +
-                                                        "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+                                                        "SELECT patient_id, medicine_name, dosage, frequency, prescribed_by, nurse_status, status "
+                                                        +
+                                                        "FROM (SELECT ? AS patient_id, ? AS medicine_name, ? AS dosage, ? AS frequency, "
+                                                        +
+                                                        "? AS prescribed_by, ? AS medicine_type, ? AS nurse_status, ? AS status) AS v";
 
                                         PreparedStatement pst = con.prepareStatement(query);
                                         pst.setInt(1, currentPatientId);
@@ -1006,7 +1005,7 @@ public class DoctorDashboard extends JFrame {
                                         pst.executeUpdate();
 
                                         // AUTO STOCK REDUCE
-                                        String stockQuery = "UPDATE medicines SET stock = stock - 1 WHERE medicine_name = ?";
+                                        String stockQuery = "UPDATE medicines SET stock = stock - 1 WHERE medicine_name = ? AND stock > 0";
                                         PreparedStatement stockPst = con.prepareStatement(stockQuery);
                                         stockPst.setString(1, medicine);
                                         stockPst.executeUpdate();
