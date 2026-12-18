@@ -308,9 +308,9 @@ public class AppointmentPortal_Doctor extends JFrame {
                         String query = "SELECT patients.*, " +
                                         "doctors.full_name AS doctor_name " +
                                         "FROM patients " +
-                                        "LEFT JOIN doctors " +
+                                        "LEFT JOIN doctor_details doctors " +
                                         "ON patients.doctor_id = doctors.doctor_id " +
-                                        "WHERE patients.doctor_id = ? " +
+                                        "WHERE patients.doctor_id = ? AND patients.completed_at IS NULL " +
                                         "ORDER BY patients.appointment_date ASC, " +
                                         "patients.appointment_time ASC";
 
@@ -364,10 +364,10 @@ public class AppointmentPortal_Doctor extends JFrame {
                         String query = "SELECT patients.*, " +
                                         "doctors.full_name AS doctor_name " +
                                         "FROM patients " +
-                                        "LEFT JOIN doctors " +
+                                        "LEFT JOIN doctor_details doctors " +
                                         "ON patients.doctor_id = doctors.doctor_id " +
                                         "WHERE patients.full_name LIKE ? " +
-                                        "AND patients.doctor_id = ? " +
+                                        "AND patients.doctor_id = ? AND patients.completed_at IS NULL " +
                                         "ORDER BY patients.appointment_date ASC, " +
                                         "patients.appointment_time ASC";
 
@@ -451,7 +451,7 @@ public class AppointmentPortal_Doctor extends JFrame {
                                 Connection con = DBconnection.getConnection();
 
                                 String query = "DELETE FROM patients " +
-                                                "WHERE patient_id = ?";
+                                                "WHERE patient_id = ? AND completed_at IS NULL";
 
                                 PreparedStatement pst = con.prepareStatement(query);
 
