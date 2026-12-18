@@ -212,7 +212,7 @@ public class LoginUI extends JFrame {
                                                 // DOCTOR LOGIN
                                                 if (role.equals("Doctor")) {
 
-                                                        String doctorQuery = "SELECT * FROM doctors " +
+                                                        String doctorQuery = "SELECT * FROM doctor_details " +
                                                                         "WHERE username=? AND password=?";
 
                                                         PreparedStatement doctorPst = con.prepareStatement(doctorQuery);
@@ -255,7 +255,7 @@ public class LoginUI extends JFrame {
                                                 }
                                                 // Nurse login
                                                 else if (role.equals("Nurse")) {
-                                                        String nurseQuery = "SELECT * FROM nurses " +
+                                                        String nurseQuery = "SELECT * FROM nurse_details " +
                                                                         "WHERE username=? AND password=?";
 
                                                         PreparedStatement nursePst = con.prepareStatement(nurseQuery);
