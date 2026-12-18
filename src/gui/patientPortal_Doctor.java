@@ -10,732 +10,732 @@ import java.sql.*;
 
 public class patientPortal_Doctor extends JFrame {
 
-    private JButton dashboardBtn;
-    private JButton patientBtn;
-    private JButton appointmentBtn;
-    private JButton logoutBtn;
-    private JTable patientTable;
-    private DefaultTableModel model;
+        private JButton dashboardBtn;
+        private JButton patientBtn;
+        private JButton appointmentBtn;
+        private JButton logoutBtn;
+        private JTable patientTable;
+        private DefaultTableModel model;
 
-    private JTextField searchField;
+        private JTextField searchField;
 
-    private Color bgColor = Color.decode("#F2EFE7");
-    private Color primary = Color.decode("#00A19B");
+        private Color bgColor = Color.decode("#F2EFE7");
+        private Color primary = Color.decode("#00A19B");
 
-    private int doctorId;
-    private String doctorName;
-    private String specialization;
+        private int doctorId;
+        private String doctorName;
+        private String specialization;
 
-    public patientPortal_Doctor(int doctorId, String doctorName, String specialization) {
+        public patientPortal_Doctor(int doctorId, String doctorName, String specialization) {
 
-        // =========================
-        // FRAME
-        // =========================
-        setTitle("Doctor Portal");
-        setSize(1400, 800);
-        setLocationRelativeTo(null);
-        setDefaultCloseOperation(EXIT_ON_CLOSE);
-        setLayout(new BorderLayout());
+                // =========================
+                // FRAME
+                // =========================
+                setTitle("Doctor Portal");
+                setSize(1400, 800);
+                setLocationRelativeTo(null);
+                setDefaultCloseOperation(EXIT_ON_CLOSE);
+                setLayout(new BorderLayout());
 
-        // =========================
-        // SIDEBAR
-        // =========================
-        JPanel sideBar = new JPanel();
-        sideBar.setPreferredSize(new Dimension(220, 0));
-        sideBar.setBackground(primary);
-        sideBar.setLayout(null);
+                // =========================
+                // SIDEBAR
+                // =========================
+                JPanel sideBar = new JPanel();
+                sideBar.setPreferredSize(new Dimension(220, 0));
+                sideBar.setBackground(primary);
+                sideBar.setLayout(null);
 
-        JLabel logo = new JLabel("MediSync HMS");
-        logo.setBounds(20, 40, 200, 40);
-        logo.setForeground(Color.WHITE);
-        logo.setFont(new Font("Segoe UI", Font.BOLD, 24));
+                JLabel logo = new JLabel("MediSync HMS");
+                logo.setBounds(20, 40, 200, 40);
+                logo.setForeground(Color.WHITE);
+                logo.setFont(new Font("Segoe UI", Font.BOLD, 24));
 
-        dashboardBtn = createSidebarButton("Dashboard");
-        dashboardBtn.setBounds(0, 130, 220, 45);
+                dashboardBtn = createSidebarButton("Dashboard");
+                dashboardBtn.setBounds(0, 130, 220, 45);
 
-        patientBtn = createSidebarButton("Patients");
-        patientBtn.setBounds(0, 190, 220, 45);
+                patientBtn = createSidebarButton("Patients");
+                patientBtn.setBounds(0, 190, 220, 45);
 
-        appointmentBtn = createSidebarButton("Appointments");
-        appointmentBtn.setBounds(0, 250, 220, 45);
+                appointmentBtn = createSidebarButton("Appointments");
+                appointmentBtn.setBounds(0, 250, 220, 45);
 
-        logoutBtn = createSidebarButton("Logout");
-        logoutBtn.setBounds(0, 585, 220, 45);
+                logoutBtn = createSidebarButton("Logout");
+                logoutBtn.setBounds(0, 585, 220, 45);
 
-        sideBar.add(logo);
-        sideBar.add(dashboardBtn);
-        sideBar.add(patientBtn);
-        sideBar.add(appointmentBtn);
-        sideBar.add(logoutBtn);
+                sideBar.add(logo);
+                sideBar.add(dashboardBtn);
+                sideBar.add(patientBtn);
+                sideBar.add(appointmentBtn);
+                sideBar.add(logoutBtn);
 
-        // default active button
-        setActiveButton(patientBtn);
-        // set another button logic
-        dashboardBtn.addActionListener(e -> {
-            setActiveButton(dashboardBtn);
-            new DoctorDashboard(doctorId, doctorName, specialization);
-            dispose();
-        });
-        logoutBtn.addActionListener(e -> {
-            setActiveButton(logoutBtn);
-            int confirm = JOptionPane.showConfirmDialog(
-                    null,
-                    "Are you sure you want to logout?",
-                    "Logout Confirmation",
-                    JOptionPane.YES_NO_OPTION);
-            if (confirm == JOptionPane.YES_OPTION) {
-                new LoginUI();
-                dispose();
-            } else {
+                // default active button
                 setActiveButton(patientBtn);
-            }
-        });
-        appointmentBtn.addActionListener(e -> {
-            setActiveButton(appointmentBtn);
-            new AppointmentPortal_Doctor(doctorId, doctorName, specialization);
-            dispose();
-        });
-        // =========================
-        // =========================
-        // MAIN PANEL
-        // =========================
-        JPanel mainPanel = new JPanel();
-        mainPanel.setBackground(bgColor);
-        mainPanel.setLayout(null);
+                // set another button logic
+                dashboardBtn.addActionListener(e -> {
+                        setActiveButton(dashboardBtn);
+                        new DoctorDashboard(doctorId, doctorName, specialization);
+                        dispose();
+                });
+                logoutBtn.addActionListener(e -> {
+                        setActiveButton(logoutBtn);
+                        int confirm = JOptionPane.showConfirmDialog(
+                                        null,
+                                        "Are you sure you want to logout?",
+                                        "Logout Confirmation",
+                                        JOptionPane.YES_NO_OPTION);
+                        if (confirm == JOptionPane.YES_OPTION) {
+                                new LoginUI();
+                                dispose();
+                        } else {
+                                setActiveButton(patientBtn);
+                        }
+                });
+                appointmentBtn.addActionListener(e -> {
+                        setActiveButton(appointmentBtn);
+                        new AppointmentPortal_Doctor(doctorId, doctorName, specialization);
+                        dispose();
+                });
+                // =========================
+                // =========================
+                // MAIN PANEL
+                // =========================
+                JPanel mainPanel = new JPanel();
+                mainPanel.setBackground(bgColor);
+                mainPanel.setLayout(null);
 
-        // =========================
-        // TOP BAR
-        // =========================
-        this.doctorId = doctorId;
-        this.doctorName = doctorName;
-        this.specialization = specialization;
+                // =========================
+                // TOP BAR
+                // =========================
+                this.doctorId = doctorId;
+                this.doctorName = doctorName;
+                this.specialization = specialization;
 
-        JPanel topBar = new JPanel();
-        topBar.setBounds(0, 0, 1180, 80);
-        topBar.setBackground(Color.WHITE);
-        topBar.setLayout(null);
+                JPanel topBar = new JPanel();
+                topBar.setBounds(0, 0, 1180, 80);
+                topBar.setBackground(Color.WHITE);
+                topBar.setLayout(null);
 
-        JLabel dashboardTitle = new JLabel("Doctor Dashboard");
-        dashboardTitle.setBounds(30, 25, 250, 30);
-        dashboardTitle.setFont(new Font("Segoe UI", Font.BOLD, 18));
-        dashboardTitle.setForeground(new Color(40, 40, 40));
+                JLabel dashboardTitle = new JLabel("Doctor Dashboard");
+                dashboardTitle.setBounds(30, 25, 250, 30);
+                dashboardTitle.setFont(new Font("Segoe UI", Font.BOLD, 18));
+                dashboardTitle.setForeground(new Color(40, 40, 40));
 
-        JLabel doctorInfo = new JLabel(
-                "<html>" + this.doctorName + "<br>" + this.specialization + "</html>");
-        doctorInfo.setBounds(780, 15, 250, 50);
-        doctorInfo.setFont(new Font("Segoe UI", Font.BOLD, 16));
-        doctorInfo.setForeground(primary);
+                JLabel doctorInfo = new JLabel(
+                                "<html>" + this.doctorName + "<br>" + this.specialization + "</html>");
+                doctorInfo.setBounds(780, 15, 250, 50);
+                doctorInfo.setFont(new Font("Segoe UI", Font.BOLD, 16));
+                doctorInfo.setForeground(primary);
 
-        ImageIcon icon = new ImageIcon(
-                new ImageIcon("images/profile_image.png").getImage().getScaledInstance(50, 50,
-                        Image.SCALE_SMOOTH));
-        doctorInfo.setIcon(icon);
+                ImageIcon icon = new ImageIcon(
+                                new ImageIcon("images/profile_image.png").getImage().getScaledInstance(50, 50,
+                                                Image.SCALE_SMOOTH));
+                doctorInfo.setIcon(icon);
 
-        // ✅ Move icon to the right side
-        doctorInfo.setHorizontalTextPosition(SwingConstants.LEFT);
-        doctorInfo.setHorizontalAlignment(SwingConstants.RIGHT);
-        topBar.add(doctorInfo);
-        topBar.add(dashboardTitle);
+                // ✅ Move icon to the right side
+                doctorInfo.setHorizontalTextPosition(SwingConstants.LEFT);
+                doctorInfo.setHorizontalAlignment(SwingConstants.RIGHT);
+                topBar.add(doctorInfo);
+                topBar.add(dashboardTitle);
 
-        // =========================
-        // TITLE
-        // =========================
-        JLabel title = new JLabel("Patient Directory");
+                // =========================
+                // TITLE
+                // =========================
+                JLabel title = new JLabel("Patient Directory");
 
-        title.setBounds(40, 110, 400, 40);
+                title.setBounds(40, 110, 400, 40);
 
-        title.setFont(
-                new Font("Segoe UI", Font.BOLD, 28));
+                title.setFont(
+                                new Font("Segoe UI", Font.BOLD, 28));
 
-        title.setForeground(primary);
+                title.setForeground(primary);
 
-        JLabel subtitle = new JLabel("Search and manage electronic health records");
+                JLabel subtitle = new JLabel("Search and manage electronic health records");
 
-        subtitle.setBounds(40, 145, 400, 25);
+                subtitle.setBounds(40, 145, 400, 25);
 
-        subtitle.setFont(new Font("Segoe UI", Font.PLAIN, 14));
+                subtitle.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 
-        subtitle.setForeground(new Color(40, 40, 40));
+                subtitle.setForeground(new Color(40, 40, 40));
 
-        // =========================
-        // SEARCH FIELD
-        // =========================
-        searchField = new RoundedTextField(20);
+                // =========================
+                // SEARCH FIELD
+                // =========================
+                searchField = new RoundedTextField(20);
 
-        searchField.setBounds(40, 200, 700, 40);
+                searchField.setBounds(40, 200, 700, 40);
 
-        searchField.setFont(new Font("Segoe UI", Font.PLAIN, 15));
+                searchField.setFont(new Font("Segoe UI", Font.PLAIN, 15));
 
-        searchField.setBorder(BorderFactory.createEmptyBorder(5, 15, 5, 15));
+                searchField.setBorder(BorderFactory.createEmptyBorder(5, 15, 5, 15));
 
-        ((RoundedTextField) searchField).setHint("Search by patient name...");
+                ((RoundedTextField) searchField).setHint("Search by patient name...");
 
-        // =========================
-        // SEARCH DOCTOR BUTTON
-        // =========================
-        RoundedButton searchDoctorBtn = new RoundedButton("View Records");
-        searchDoctorBtn.setBounds(790, 200, 220, 40);
-        searchDoctorBtn.setBackground(primary);
-        searchDoctorBtn.setForeground(Color.WHITE);
+                // =========================
+                // SEARCH DOCTOR BUTTON
+                // =========================
+                RoundedButton searchDoctorBtn = new RoundedButton("View Records");
+                searchDoctorBtn.setBounds(790, 200, 220, 40);
+                searchDoctorBtn.setBackground(primary);
+                searchDoctorBtn.setForeground(Color.WHITE);
 
-        searchDoctorBtn.addActionListener(e -> {
+                searchDoctorBtn.addActionListener(e -> {
 
-            ViewRecord();
-        });
-
-        // =========================
-        // TABLE
-        // =========================
-        String[] columns = {
-
-                "ID",
-
-                "Full Name",
-
-                "Age",
-
-                "Gender",
-
-                "Disease",
-
-                "Doctor",
-
-                "Completed At"
-        };
-
-        model = new DefaultTableModel(columns, 0);
-
-        patientTable = new JTable(model);
-
-        patientTable.setRowHeight(35);
-
-        patientTable.setFont(new Font("Segoe UI", Font.PLAIN, 14));
-
-        patientTable.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 14));
-
-        patientTable.getTableHeader().setPreferredSize(new Dimension(100, 50));
-
-        patientTable.getTableHeader().setBackground(primary);
-
-        patientTable.getTableHeader().setForeground(Color.WHITE);
-
-        JScrollPane scrollPane = new JScrollPane(patientTable);
-
-        scrollPane.setBounds(40, 270, 990, 350);
-
-        patientTable.getColumnModel().getColumn(0).setPreferredWidth(40); // ID
-
-        patientTable.getColumnModel().getColumn(1).setPreferredWidth(220); // Full Name
-
-        patientTable.getColumnModel().getColumn(2).setPreferredWidth(70); // Age
-
-        patientTable.getColumnModel().getColumn(3).setPreferredWidth(70); // Gender
-
-        patientTable.getColumnModel().getColumn(4).setPreferredWidth(190); // Disease
-
-        patientTable.getColumnModel().getColumn(5).setPreferredWidth(200); // Doctor
-
-        patientTable.getColumnModel().getColumn(6).setPreferredWidth(180); // Completed At
-
-        DefaultTableCellRenderer center = new DefaultTableCellRenderer();
-
-        center.setHorizontalAlignment(JLabel.CENTER);
-
-        patientTable.getColumnModel().getColumn(0).setCellRenderer(center);
-
-        patientTable.getColumnModel().getColumn(2).setCellRenderer(center);
-
-        patientTable.getColumnModel().getColumn(3).setCellRenderer(center);
-
-        patientTable.getColumnModel().getColumn(6).setCellRenderer(center);
-
-        // =========================
-        // ADD COMPONENTS
-        // =========================
-        mainPanel.add(topBar);
-
-        mainPanel.add(title);
-        mainPanel.add(subtitle);
-
-        mainPanel.add(searchField);
-
-        mainPanel.add(searchDoctorBtn);
-
-        mainPanel.add(scrollPane);
-
-        add(sideBar, BorderLayout.WEST);
-        add(mainPanel, BorderLayout.CENTER);
-
-        // =========================
-        // LOAD DATA
-        // =========================
-        loadPatients();
-
-        // =========================
-        // SEARCH LOGIC
-        // =========================
-        searchField.addKeyListener(
-                new java.awt.event.KeyAdapter() {
-
-                    public void keyReleased(
-                            java.awt.event.KeyEvent e) {
-
-                        searchPatients(
-                                searchField.getText());
-                    }
+                        ViewRecord();
                 });
 
-        setVisible(true);
-    }
+                // =========================
+                // TABLE
+                // =========================
+                String[] columns = {
 
-    // ====================================
-    // LOAD PATIENTS
-    // ====================================
-    private void loadPatients() {
+                                "ID",
 
-        try {
+                                "Full Name",
 
-            Connection con = DBconnection.getConnection();
-            String query = "SELECT " +
-                    "old_patients.patient_id, " +
-                    "old_patients.full_name, " +
-                    "old_patients.age, " +
-                    "old_patients.gender, " +
-                    "old_patients.disease, " +
-                    "doctors.full_name AS doctor_name, " +
-                    "old_patients.completed_at " +
-                    "FROM old_patients " +
-                    "LEFT JOIN doctors " +
-                    "ON old_patients.doctor_id = doctors.doctor_id " +
-                    "WHERE old_patients.doctor_id = ? " +
-                    "ORDER BY old_patients.completed_at DESC";
+                                "Age",
 
-            PreparedStatement pst = con.prepareStatement(query);
+                                "Gender",
 
-            pst.setInt(1, doctorId);
+                                "Disease",
 
-            ResultSet rs = pst.executeQuery();
+                                "Doctor",
 
-            model.setRowCount(0);
+                                "Completed At"
+                };
 
-            while (rs.next()) {
+                model = new DefaultTableModel(columns, 0);
 
-                model.addRow(new Object[] {
+                patientTable = new JTable(model);
 
-                        rs.getInt("patient_id"),
+                patientTable.setRowHeight(35);
 
-                        rs.getString("full_name"),
+                patientTable.setFont(new Font("Segoe UI", Font.PLAIN, 14));
 
-                        rs.getInt("age"),
+                patientTable.getTableHeader().setFont(new Font("Segoe UI", Font.BOLD, 14));
 
-                        rs.getString("gender"),
+                patientTable.getTableHeader().setPreferredSize(new Dimension(100, 50));
 
-                        rs.getString("disease"),
+                patientTable.getTableHeader().setBackground(primary);
 
-                        rs.getString("doctor_name"),
+                patientTable.getTableHeader().setForeground(Color.WHITE);
 
-                        rs.getTimestamp("completed_at")
-                });
-            }
+                JScrollPane scrollPane = new JScrollPane(patientTable);
 
-        } catch (Exception ex) {
+                scrollPane.setBounds(40, 270, 990, 350);
 
-            ex.printStackTrace();
-        }
-    }
+                patientTable.getColumnModel().getColumn(0).setPreferredWidth(40); // ID
 
-    // ====================================
-    // SEARCH PATIENTS
-    // ====================================
-    private void searchPatients(String keyword) {
+                patientTable.getColumnModel().getColumn(1).setPreferredWidth(220); // Full Name
 
-        try {
+                patientTable.getColumnModel().getColumn(2).setPreferredWidth(70); // Age
 
-            Connection con = DBconnection.getConnection();
+                patientTable.getColumnModel().getColumn(3).setPreferredWidth(70); // Gender
 
-            String query = "SELECT old_patients.*, " +
-                    "doctors.full_name AS doctor_name " +
-                    "FROM old_patients " +
-                    "LEFT JOIN doctors " +
-                    "ON old_patients.doctor_id = doctors.doctor_id " +
-                    "WHERE old_patients.full_name LIKE ? " +
-                    "AND old_patients.doctor_id = ?";
+                patientTable.getColumnModel().getColumn(4).setPreferredWidth(190); // Disease
 
-            PreparedStatement pst = con.prepareStatement(query);
+                patientTable.getColumnModel().getColumn(5).setPreferredWidth(200); // Doctor
 
-            pst.setString(
-                    1,
-                    "%" + keyword + "%");
+                patientTable.getColumnModel().getColumn(6).setPreferredWidth(180); // Completed At
 
-            pst.setInt(
-                    2,
-                    doctorId);
+                DefaultTableCellRenderer center = new DefaultTableCellRenderer();
 
-            ResultSet rs = pst.executeQuery();
+                center.setHorizontalAlignment(JLabel.CENTER);
 
-            model.setRowCount(0);
+                patientTable.getColumnModel().getColumn(0).setCellRenderer(center);
 
-            while (rs.next()) {
+                patientTable.getColumnModel().getColumn(2).setCellRenderer(center);
 
-                model.addRow(new Object[] {
+                patientTable.getColumnModel().getColumn(3).setCellRenderer(center);
 
-                        rs.getInt("patient_id"),
+                patientTable.getColumnModel().getColumn(6).setCellRenderer(center);
 
-                        rs.getString("full_name"),
+                // =========================
+                // ADD COMPONENTS
+                // =========================
+                mainPanel.add(topBar);
 
-                        rs.getInt("age"),
+                mainPanel.add(title);
+                mainPanel.add(subtitle);
 
-                        rs.getString("gender"),
+                mainPanel.add(searchField);
 
-                        rs.getString("disease"),
+                mainPanel.add(searchDoctorBtn);
 
-                        rs.getString("doctor_name"),
+                mainPanel.add(scrollPane);
 
-                        rs.getTimestamp("completed_at")
-                });
-            }
+                add(sideBar, BorderLayout.WEST);
+                add(mainPanel, BorderLayout.CENTER);
 
-        } catch (Exception ex) {
+                // =========================
+                // LOAD DATA
+                // =========================
+                loadPatients();
 
-            ex.printStackTrace();
-        }
-    }
+                // =========================
+                // SEARCH LOGIC
+                // =========================
+                searchField.addKeyListener(
+                                new java.awt.event.KeyAdapter() {
 
-    // check the doctor availabilty at the current time
-    private void ViewRecord() {
+                                        public void keyReleased(
+                                                        java.awt.event.KeyEvent e) {
 
-        // =========================
-        // CHECK ROW SELECTED
-        // =========================
-        int row = patientTable.getSelectedRow();
+                                                searchPatients(
+                                                                searchField.getText());
+                                        }
+                                });
 
-        if (row == -1) {
-
-            JOptionPane.showMessageDialog(
-                    null,
-                    "First select a patient row!");
-
-            return;
+                setVisible(true);
         }
 
-        // =========================
-        // GET SELECTED PATIENT ID
-        // =========================
-        int patientId = Integer.parseInt(
-                patientTable.getValueAt(row, 0).toString());
+        // ====================================
+        // LOAD PATIENTS
+        // ====================================
+        private void loadPatients() {
 
-        // =========================
-        // DIALOG
-        // =========================
-        JDialog dialog = new JDialog(this, "Patient Medical Record", true);
+                try {
 
-        dialog.setSize(750, 600);
+                        Connection con = DBconnection.getConnection();
+                        String query = "SELECT " +
+                                        "old_patients.patient_id, " +
+                                        "old_patients.full_name, " +
+                                        "old_patients.age, " +
+                                        "old_patients.gender, " +
+                                        "old_patients.disease, " +
+                                        "doctors.full_name AS doctor_name, " +
+                                        "old_patients.completed_at " +
+                                        "FROM old_patients " +
+                                        "LEFT JOIN doctor_details doctors " +
+                                        "ON old_patients.doctor_id = doctors.doctor_id " +
+                                        "WHERE old_patients.doctor_id = ? " +
+                                        "ORDER BY old_patients.completed_at DESC";
 
-        dialog.setLocationRelativeTo(this);
+                        PreparedStatement pst = con.prepareStatement(query);
 
-        dialog.setLayout(null);
+                        pst.setInt(1, doctorId);
 
-        dialog.getContentPane().setBackground(
-                Color.decode("#E4DDD3"));
+                        ResultSet rs = pst.executeQuery();
 
-        Color primary = Color.decode("#00A19B");
+                        model.setRowCount(0);
 
-        // =========================
-        // TITLE
-        // =========================
-        JLabel title = new JLabel("Patient Medical Record");
+                        while (rs.next()) {
 
-        title.setBounds(25, 15, 350, 35);
+                                model.addRow(new Object[] {
 
-        title.setFont(
-                new Font("Segoe UI", Font.BOLD, 26));
+                                                rs.getInt("patient_id"),
 
-        title.setForeground(primary);
+                                                rs.getString("full_name"),
 
-        dialog.add(title);
+                                                rs.getInt("age"),
 
-        // =========================
-        // HEALTH DETAILS TITLE
-        // =========================
-        JLabel healthTitle = new JLabel("Vitals & Notes");
+                                                rs.getString("gender"),
 
-        healthTitle.setBounds(40, 70, 250, 30);
+                                                rs.getString("disease"),
 
-        healthTitle.setFont(
-                new Font("Segoe UI", Font.BOLD, 20));
+                                                rs.getString("doctor_name"),
 
-        healthTitle.setForeground(primary);
+                                                rs.getTimestamp("completed_at")
+                                });
+                        }
 
-        dialog.add(healthTitle);
+                } catch (Exception ex) {
 
-        // =========================
-        // LABELS
-        // =========================
-        JLabel bpLabel = new JLabel("Blood Pressure:");
-
-        bpLabel.setBounds(40, 120, 180, 25);
-
-        bpLabel.setFont(
-                new Font("Segoe UI", Font.BOLD, 15));
-
-        bpLabel.setForeground(primary);
-
-        JLabel weightLabel = new JLabel("Weight:");
-
-        weightLabel.setBounds(40, 160, 180, 25);
-
-        weightLabel.setFont(
-                new Font("Segoe UI", Font.BOLD, 15));
-
-        weightLabel.setForeground(primary);
-
-        JLabel tempLabel = new JLabel("Temperature:");
-
-        tempLabel.setBounds(40, 200, 180, 25);
-
-        tempLabel.setFont(
-                new Font("Segoe UI", Font.BOLD, 15));
-
-        tempLabel.setForeground(primary);
-
-        JLabel heartLabel = new JLabel("Heart Rate:");
-
-        heartLabel.setBounds(40, 240, 180, 25);
-
-        heartLabel.setFont(
-                new Font("Segoe UI", Font.BOLD, 15));
-
-        heartLabel.setForeground(primary);
-
-        JLabel notesTitle = new JLabel("Doctor Notes:");
-
-        notesTitle.setBounds(40, 285, 180, 25);
-
-        notesTitle.setFont(
-                new Font("Segoe UI", Font.BOLD, 15));
-
-        notesTitle.setForeground(primary);
-
-        // =========================
-        // VALUE LABELS
-        // =========================
-        JLabel bpValue = new JLabel();
-
-        bpValue.setBounds(220, 120, 250, 25);
-
-        JLabel weightValue = new JLabel();
-
-        weightValue.setBounds(220, 160, 250, 25);
-
-        JLabel tempValue = new JLabel();
-
-        tempValue.setBounds(220, 200, 250, 25);
-
-        JLabel heartValue = new JLabel();
-
-        heartValue.setBounds(220, 240, 250, 25);
-
-        JTextArea notesArea = new JTextArea();
-
-        notesArea.setBounds(40, 320, 650, 80);
-
-        notesArea.setLineWrap(true);
-
-        notesArea.setWrapStyleWord(true);
-
-        notesArea.setEditable(false);
-
-        notesArea.setFont(
-                new Font("Segoe UI", Font.PLAIN, 14));
-
-        JScrollPane notesScroll = new JScrollPane(notesArea);
-
-        notesScroll.setBounds(40, 320, 650, 80);
-
-        dialog.add(bpLabel);
-        dialog.add(weightLabel);
-        dialog.add(tempLabel);
-        dialog.add(heartLabel);
-
-        dialog.add(bpValue);
-        dialog.add(weightValue);
-        dialog.add(tempValue);
-        dialog.add(heartValue);
-
-        dialog.add(notesTitle);
-
-        dialog.add(notesScroll);
-
-        // =========================
-        // PRESCRIPTION TITLE
-        // =========================
-        JLabel prescriptionTitle = new JLabel("Prescription History");
-
-        prescriptionTitle.setBounds(40, 400, 300, 30);
-
-        prescriptionTitle.setFont(
-                new Font("Segoe UI", Font.BOLD, 20));
-
-        prescriptionTitle.setForeground(primary);
-
-        dialog.add(prescriptionTitle);
-
-        // =========================
-        // TABLE
-        // =========================
-        String[] columns = {
-
-                "Medicine",
-                "Dosage",
-                "Frequency"
-        };
-
-        DefaultTableModel prescriptionModel = new DefaultTableModel(columns, 0);
-
-        JTable prescriptionTable = new JTable(prescriptionModel);
-
-        prescriptionTable.setRowHeight(30);
-
-        prescriptionTable.setFont(
-                new Font("Segoe UI", Font.PLAIN, 13));
-
-        prescriptionTable.getTableHeader().setFont(
-                new Font("Segoe UI", Font.BOLD, 13));
-
-        prescriptionTable.getTableHeader().setBackground(primary);
-
-        prescriptionTable.getTableHeader().setForeground(Color.WHITE);
-
-        JScrollPane tableScroll = new JScrollPane(prescriptionTable);
-
-        tableScroll.setBounds(40, 440, 650, 100);
-
-        dialog.add(tableScroll);
-
-        // =========================
-        // LOAD DATA
-        // =========================
-        try {
-
-            Connection con = DBconnection.getConnection();
-
-            // =========================
-            // LOAD OLD PATIENT DATA
-            // =========================
-            String patientQuery = "SELECT * FROM old_patients " +
-                    "WHERE patient_id = ?";
-
-            PreparedStatement patientPst = con.prepareStatement(patientQuery);
-
-            patientPst.setInt(1, patientId);
-
-            ResultSet patientRs = patientPst.executeQuery();
-
-            if (patientRs.next()) {
-
-                bpValue.setText(
-                        patientRs.getString("blood_pressure")
-                                + " mmHg");
-
-                weightValue.setText(
-                        patientRs.getString("weight")
-                                + " Kg");
-
-                tempValue.setText(
-                        patientRs.getString("temperature")
-                                + " °F");
-
-                heartValue.setText(
-                        patientRs.getString("heart_rate")
-                                + " bpm");
-
-                String notes = patientRs.getString("notes");
-
-                if (notes == null ||
-                        notes.trim().isEmpty()) {
-
-                    notesArea.setText(
-                            "Doctor did not write any notes.");
-
-                } else {
-
-                    notesArea.setText(notes);
+                        ex.printStackTrace();
                 }
-            }
-
-            // =========================
-            // LOAD PRESCRIPTIONS
-            // =========================
-            String prescriptionQuery = "SELECT old_prescriptions.* " +
-                    "FROM old_prescriptions " +
-                    "WHERE patient_id = ? " +
-                    "AND prescribed_by = ?";
-
-            PreparedStatement prescriptionPst = con.prepareStatement(prescriptionQuery);
-
-            prescriptionPst.setInt(1, patientId);
-
-            // CURRENT DOCTOR ID
-            prescriptionPst.setInt(2, doctorId);
-
-            ResultSet prescriptionRs = prescriptionPst.executeQuery();
-
-            while (prescriptionRs.next()) {
-
-                prescriptionModel.addRow(new Object[] {
-
-                        prescriptionRs.getString("medicine_name"),
-
-                        prescriptionRs.getString("dosage"),
-
-                        prescriptionRs.getString("frequency")
-                });
-            }
-
-            con.close();
-
-        } catch (Exception ex) {
-
-            ex.printStackTrace();
         }
 
-        dialog.setVisible(true);
-    }
+        // ====================================
+        // SEARCH PATIENTS
+        // ====================================
+        private void searchPatients(String keyword) {
 
-    // ====================================
-    // SIDEBAR BUTTON
-    // ====================================
-    private JButton createSidebarButton(String text) {
+                try {
 
-        JButton btn = new JButton(text);
+                        Connection con = DBconnection.getConnection();
 
-        btn.setFocusPainted(false);
+                        String query = "SELECT old_patients.*, " +
+                                        "doctors.full_name AS doctor_name " +
+                                        "FROM old_patients " +
+                                        "LEFT JOIN doctor_details doctors " +
+                                        "ON old_patients.doctor_id = doctors.doctor_id " +
+                                        "WHERE old_patients.full_name LIKE ? " +
+                                        "AND old_patients.doctor_id = ?";
 
-        btn.setBorderPainted(false);
+                        PreparedStatement pst = con.prepareStatement(query);
 
-        btn.setBackground(primary);
+                        pst.setString(
+                                        1,
+                                        "%" + keyword + "%");
 
-        btn.setForeground(Color.WHITE);
+                        pst.setInt(
+                                        2,
+                                        doctorId);
 
-        btn.setFont(
-                new Font("Segoe UI", Font.BOLD, 15));
+                        ResultSet rs = pst.executeQuery();
 
-        return btn;
-    }
+                        model.setRowCount(0);
 
-    private void setActiveButton(JButton activeBtn) {
+                        while (rs.next()) {
 
-        JButton[] buttons = { dashboardBtn, patientBtn, appointmentBtn, logoutBtn };
+                                model.addRow(new Object[] {
 
-        for (JButton btn : buttons) {
+                                                rs.getInt("patient_id"),
 
-            // NORMAL BUTTON
-            btn.setBackground(Color.decode("#008B86"));
-            btn.setForeground(Color.WHITE);
+                                                rs.getString("full_name"),
+
+                                                rs.getInt("age"),
+
+                                                rs.getString("gender"),
+
+                                                rs.getString("disease"),
+
+                                                rs.getString("doctor_name"),
+
+                                                rs.getTimestamp("completed_at")
+                                });
+                        }
+
+                } catch (Exception ex) {
+
+                        ex.printStackTrace();
+                }
         }
 
-        // ACTIVE BUTTON
-        activeBtn.setBackground(Color.WHITE);
-        activeBtn.setForeground(Color.decode("#00A19B"));
-    }
+        // check the doctor availabilty at the current time
+        private void ViewRecord() {
+
+                // =========================
+                // CHECK ROW SELECTED
+                // =========================
+                int row = patientTable.getSelectedRow();
+
+                if (row == -1) {
+
+                        JOptionPane.showMessageDialog(
+                                        null,
+                                        "First select a patient row!");
+
+                        return;
+                }
+
+                // =========================
+                // GET SELECTED PATIENT ID
+                // =========================
+                int patientId = Integer.parseInt(
+                                patientTable.getValueAt(row, 0).toString());
+
+                // =========================
+                // DIALOG
+                // =========================
+                JDialog dialog = new JDialog(this, "Patient Medical Record", true);
+
+                dialog.setSize(750, 600);
+
+                dialog.setLocationRelativeTo(this);
+
+                dialog.setLayout(null);
+
+                dialog.getContentPane().setBackground(
+                                Color.decode("#E4DDD3"));
+
+                Color primary = Color.decode("#00A19B");
+
+                // =========================
+                // TITLE
+                // =========================
+                JLabel title = new JLabel("Patient Medical Record");
+
+                title.setBounds(25, 15, 350, 35);
+
+                title.setFont(
+                                new Font("Segoe UI", Font.BOLD, 26));
+
+                title.setForeground(primary);
+
+                dialog.add(title);
+
+                // =========================
+                // HEALTH DETAILS TITLE
+                // =========================
+                JLabel healthTitle = new JLabel("Vitals & Notes");
+
+                healthTitle.setBounds(40, 70, 250, 30);
+
+                healthTitle.setFont(
+                                new Font("Segoe UI", Font.BOLD, 20));
+
+                healthTitle.setForeground(primary);
+
+                dialog.add(healthTitle);
+
+                // =========================
+                // LABELS
+                // =========================
+                JLabel bpLabel = new JLabel("Blood Pressure:");
+
+                bpLabel.setBounds(40, 120, 180, 25);
+
+                bpLabel.setFont(
+                                new Font("Segoe UI", Font.BOLD, 15));
+
+                bpLabel.setForeground(primary);
+
+                JLabel weightLabel = new JLabel("Weight:");
+
+                weightLabel.setBounds(40, 160, 180, 25);
+
+                weightLabel.setFont(
+                                new Font("Segoe UI", Font.BOLD, 15));
+
+                weightLabel.setForeground(primary);
+
+                JLabel tempLabel = new JLabel("Temperature:");
+
+                tempLabel.setBounds(40, 200, 180, 25);
+
+                tempLabel.setFont(
+                                new Font("Segoe UI", Font.BOLD, 15));
+
+                tempLabel.setForeground(primary);
+
+                JLabel heartLabel = new JLabel("Heart Rate:");
+
+                heartLabel.setBounds(40, 240, 180, 25);
+
+                heartLabel.setFont(
+                                new Font("Segoe UI", Font.BOLD, 15));
+
+                heartLabel.setForeground(primary);
+
+                JLabel notesTitle = new JLabel("Doctor Notes:");
+
+                notesTitle.setBounds(40, 285, 180, 25);
+
+                notesTitle.setFont(
+                                new Font("Segoe UI", Font.BOLD, 15));
+
+                notesTitle.setForeground(primary);
+
+                // =========================
+                // VALUE LABELS
+                // =========================
+                JLabel bpValue = new JLabel();
+
+                bpValue.setBounds(220, 120, 250, 25);
+
+                JLabel weightValue = new JLabel();
+
+                weightValue.setBounds(220, 160, 250, 25);
+
+                JLabel tempValue = new JLabel();
+
+                tempValue.setBounds(220, 200, 250, 25);
+
+                JLabel heartValue = new JLabel();
+
+                heartValue.setBounds(220, 240, 250, 25);
+
+                JTextArea notesArea = new JTextArea();
+
+                notesArea.setBounds(40, 320, 650, 80);
+
+                notesArea.setLineWrap(true);
+
+                notesArea.setWrapStyleWord(true);
+
+                notesArea.setEditable(false);
+
+                notesArea.setFont(
+                                new Font("Segoe UI", Font.PLAIN, 14));
+
+                JScrollPane notesScroll = new JScrollPane(notesArea);
+
+                notesScroll.setBounds(40, 320, 650, 80);
+
+                dialog.add(bpLabel);
+                dialog.add(weightLabel);
+                dialog.add(tempLabel);
+                dialog.add(heartLabel);
+
+                dialog.add(bpValue);
+                dialog.add(weightValue);
+                dialog.add(tempValue);
+                dialog.add(heartValue);
+
+                dialog.add(notesTitle);
+
+                dialog.add(notesScroll);
+
+                // =========================
+                // PRESCRIPTION TITLE
+                // =========================
+                JLabel prescriptionTitle = new JLabel("Prescription History");
+
+                prescriptionTitle.setBounds(40, 400, 300, 30);
+
+                prescriptionTitle.setFont(
+                                new Font("Segoe UI", Font.BOLD, 20));
+
+                prescriptionTitle.setForeground(primary);
+
+                dialog.add(prescriptionTitle);
+
+                // =========================
+                // TABLE
+                // =========================
+                String[] columns = {
+
+                                "Medicine",
+                                "Dosage",
+                                "Frequency"
+                };
+
+                DefaultTableModel prescriptionModel = new DefaultTableModel(columns, 0);
+
+                JTable prescriptionTable = new JTable(prescriptionModel);
+
+                prescriptionTable.setRowHeight(30);
+
+                prescriptionTable.setFont(
+                                new Font("Segoe UI", Font.PLAIN, 13));
+
+                prescriptionTable.getTableHeader().setFont(
+                                new Font("Segoe UI", Font.BOLD, 13));
+
+                prescriptionTable.getTableHeader().setBackground(primary);
+
+                prescriptionTable.getTableHeader().setForeground(Color.WHITE);
+
+                JScrollPane tableScroll = new JScrollPane(prescriptionTable);
+
+                tableScroll.setBounds(40, 440, 650, 100);
+
+                dialog.add(tableScroll);
+
+                // =========================
+                // LOAD DATA
+                // =========================
+                try {
+
+                        Connection con = DBconnection.getConnection();
+
+                        // =========================
+                        // LOAD OLD PATIENT DATA
+                        // =========================
+                        String patientQuery = "SELECT * FROM old_patients " +
+                                        "WHERE patient_id = ?";
+
+                        PreparedStatement patientPst = con.prepareStatement(patientQuery);
+
+                        patientPst.setInt(1, patientId);
+
+                        ResultSet patientRs = patientPst.executeQuery();
+
+                        if (patientRs.next()) {
+
+                                bpValue.setText(
+                                                patientRs.getString("blood_pressure")
+                                                                + " mmHg");
+
+                                weightValue.setText(
+                                                patientRs.getString("weight")
+                                                                + " Kg");
+
+                                tempValue.setText(
+                                                patientRs.getString("temperature")
+                                                                + " °F");
+
+                                heartValue.setText(
+                                                patientRs.getString("heart_rate")
+                                                                + " bpm");
+
+                                String notes = patientRs.getString("notes");
+
+                                if (notes == null ||
+                                                notes.trim().isEmpty()) {
+
+                                        notesArea.setText(
+                                                        "Doctor did not write any notes.");
+
+                                } else {
+
+                                        notesArea.setText(notes);
+                                }
+                        }
+
+                        // =========================
+                        // LOAD PRESCRIPTIONS
+                        // =========================
+                        String prescriptionQuery = "SELECT old_prescriptions.* " +
+                                        "FROM old_prescriptions " +
+                                        "WHERE patient_id = ? " +
+                                        "AND prescribed_by = ?";
+
+                        PreparedStatement prescriptionPst = con.prepareStatement(prescriptionQuery);
+
+                        prescriptionPst.setInt(1, patientId);
+
+                        // CURRENT DOCTOR ID
+                        prescriptionPst.setInt(2, doctorId);
+
+                        ResultSet prescriptionRs = prescriptionPst.executeQuery();
+
+                        while (prescriptionRs.next()) {
+
+                                prescriptionModel.addRow(new Object[] {
+
+                                                prescriptionRs.getString("medicine_name"),
+
+                                                prescriptionRs.getString("dosage"),
+
+                                                prescriptionRs.getString("frequency")
+                                });
+                        }
+
+                        con.close();
+
+                } catch (Exception ex) {
+
+                        ex.printStackTrace();
+                }
+
+                dialog.setVisible(true);
+        }
+
+        // ====================================
+        // SIDEBAR BUTTON
+        // ====================================
+        private JButton createSidebarButton(String text) {
+
+                JButton btn = new JButton(text);
+
+                btn.setFocusPainted(false);
+
+                btn.setBorderPainted(false);
+
+                btn.setBackground(primary);
+
+                btn.setForeground(Color.WHITE);
+
+                btn.setFont(
+                                new Font("Segoe UI", Font.BOLD, 15));
+
+                return btn;
+        }
+
+        private void setActiveButton(JButton activeBtn) {
+
+                JButton[] buttons = { dashboardBtn, patientBtn, appointmentBtn, logoutBtn };
+
+                for (JButton btn : buttons) {
+
+                        // NORMAL BUTTON
+                        btn.setBackground(Color.decode("#008B86"));
+                        btn.setForeground(Color.WHITE);
+                }
+
+                // ACTIVE BUTTON
+                activeBtn.setBackground(Color.WHITE);
+                activeBtn.setForeground(Color.decode("#00A19B"));
+        }
 }
