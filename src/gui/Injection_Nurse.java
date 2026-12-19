@@ -330,8 +330,10 @@ public class Injection_Nurse extends JFrame {
                                 // CHECK BOTH STATUS
                                 // =========================================
 
-                                String checkQuery = "SELECT * FROM prescriptions " +
-                                                "WHERE prescription_id = ?";
+                                String checkQuery = "SELECT prescriptions.*, medicines.medicine_type " +
+                                                "FROM prescriptions " +
+                                                "JOIN medicines ON medicines.medicine_name = prescriptions.medicine_name " +
+                                                "WHERE prescriptions.prescription_id = ?";
 
                                 PreparedStatement checkPst = con.prepareStatement(checkQuery);
 
@@ -355,12 +357,11 @@ public class Injection_Nurse extends JFrame {
                                                         &&
                                                         nurseStatus.equalsIgnoreCase("Completed")) {
 
-                                                String insertOldQuery = "INSERT INTO old_prescriptions " +
-
-                                                                "(prescription_id, patient_id, medicine_name, dosage, frequency, prescribed_by, medicine_type, nurse_status, status) "
-                                                                +
-
-                                                                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
+                                                String insertOldQuery = "UPDATE prescriptions p JOIN (SELECT ? AS prescription_id, ? AS patient_id, ? AS medicine_name, " +
+                                                                "? AS dosage, ? AS frequency, ? AS prescribed_by, ? AS medicine_type, " +
+                                                                "? AS nurse_status, ? AS status) v " +
+                                                                "ON v.prescription_id = p.prescription_id " +
+                                                                "SET p.completed_at = NOW()";
 
                                                 PreparedStatement oldPst = con.prepareStatement(insertOldQuery);
 
@@ -407,7 +408,7 @@ public class Injection_Nurse extends JFrame {
                                                 // =====================================
 
                                                 String deleteQuery = "DELETE FROM prescriptions " +
-                                                                "WHERE prescription_id = ?";
+                                                                "WHERE prescription_id = ? AND completed_at IS NULL";
 
                                                 PreparedStatement deletePst = con.prepareStatement(deleteQuery);
 
@@ -462,11 +463,12 @@ public class Injection_Nurse extends JFrame {
 
                         Connection con = DBconnection.getConnection();
 
-                        String query = "SELECT prescriptions.*, old_patients.full_name " +
+                        String query = "SELECT prescriptions.*, medicines.medicine_type, old_patients.full_name " +
                                         "FROM prescriptions " +
+                                        "JOIN medicines ON medicines.medicine_name = prescriptions.medicine_name " +
                                         "JOIN old_patients " +
                                         "ON prescriptions.patient_id = old_patients.patient_id " +
-                                        "WHERE prescriptions.medicine_type = 'Injection' " +
+                                        "WHERE medicines.medicine_type = 'Injection' " +
                                         "AND prescriptions.nurse_status = 'Pending'";
 
                         PreparedStatement pst = con.prepareStatement(query);
@@ -543,13 +545,14 @@ public class Injection_Nurse extends JFrame {
 
                         Connection con = DBconnection.getConnection();
 
-                        String query = "SELECT prescriptions.*, " +
+                        String query = "SELECT prescriptions.*, medicines.medicine_type, " +
                                         "old_patients.full_name " +
                                         "FROM prescriptions " +
+                                        "JOIN medicines ON medicines.medicine_name = prescriptions.medicine_name " +
                                         "LEFT JOIN old_patients " +
                                         "ON prescriptions.patient_id = old_patients.patient_id " +
                                         "WHERE old_patients.full_name LIKE ? " +
-                                        "AND prescriptions.medicine_type = 'Injection' " +
+                                        "AND medicines.medicine_type = 'Injection' " +
                                         "AND prescriptions.nurse_status = 'Pending'";
 
                         PreparedStatement pst = con.prepareStatement(query);
