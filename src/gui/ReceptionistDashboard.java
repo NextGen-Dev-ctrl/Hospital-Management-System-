@@ -10,7 +10,7 @@ import java.sql.*;
 
 public class ReceptionistDashboard extends JFrame {
 
-        private JButton appointmentsBtn,patientsBtn,logoutBtn;
+        private JButton appointmentsBtn, patientsBtn, logoutBtn;
         private JTable appointmentTable;
         private DefaultTableModel model;
 
@@ -74,8 +74,7 @@ public class ReceptionistDashboard extends JFrame {
                         if (confirm == JOptionPane.YES_OPTION) {
                                 new LoginUI();
                                 dispose();
-                        }
-                        else {
+                        } else {
                                 setActiveButton(appointmentsBtn);
                         }
                 });
@@ -267,8 +266,9 @@ public class ReceptionistDashboard extends JFrame {
 
                         String query = "SELECT patients.*, doctors.full_name AS doctor_name " +
                                         "FROM patients " +
-                                        "LEFT JOIN doctors " +
-                                        "ON patients.doctor_id = doctors.doctor_id";
+                                        "LEFT JOIN doctor_details doctors " +
+                                        "ON patients.doctor_id = doctors.doctor_id " +
+                                        "WHERE patients.completed_at IS NULL";
 
                         PreparedStatement pst = con.prepareStatement(query);
 
@@ -317,9 +317,9 @@ public class ReceptionistDashboard extends JFrame {
 
                         String query = "SELECT patients.*, doctors.full_name AS doctor_name " +
                                         "FROM patients " +
-                                        "LEFT JOIN doctors " +
+                                        "LEFT JOIN doctor_details doctors " +
                                         "ON patients.doctor_id = doctors.doctor_id " +
-                                        "WHERE patients.full_name LIKE ?";
+                                        "WHERE patients.full_name LIKE ? AND patients.completed_at IS NULL";
 
                         PreparedStatement pst = con.prepareStatement(query);
 
@@ -528,7 +528,7 @@ public class ReceptionistDashboard extends JFrame {
 
                         Connection con = DBconnection.getConnection();
 
-                        String query = "SELECT * FROM doctors";
+                        String query = "SELECT * FROM doctor_details";
 
                         PreparedStatement pst = con.prepareStatement(query);
 
@@ -565,7 +565,7 @@ public class ReceptionistDashboard extends JFrame {
 
                                 Connection con = DBconnection.getConnection();
 
-                                String query = "SELECT * FROM doctors " +
+                                String query = "SELECT * FROM doctor_details " +
                                                 "WHERE doctor_id=?";
 
                                 PreparedStatement pst = con.prepareStatement(query);
@@ -815,7 +815,7 @@ public class ReceptionistDashboard extends JFrame {
 
         private void setActiveButton(JButton activeBtn) {
 
-                JButton[] buttons = { appointmentsBtn,patientsBtn,logoutBtn };
+                JButton[] buttons = { appointmentsBtn, patientsBtn, logoutBtn };
 
                 for (JButton btn : buttons) {
 

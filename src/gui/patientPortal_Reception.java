@@ -297,7 +297,7 @@ public class patientPortal_Reception extends JFrame {
                                         "doctors.full_name AS doctor_name, " +
                                         "old_patients.completed_at " +
                                         "FROM old_patients " +
-                                        "LEFT JOIN doctors " +
+                                        "LEFT JOIN doctor_details doctors " +
                                         "ON old_patients.doctor_id = doctors.doctor_id " +
                                         "ORDER BY old_patients.completed_at DESC";
 
@@ -344,7 +344,7 @@ public class patientPortal_Reception extends JFrame {
 
                         String query = "SELECT old_patients.*, doctors.full_name AS doctor_name " +
                                         "FROM old_patients " +
-                                        "LEFT JOIN doctors " +
+                                        "LEFT JOIN doctor_details doctors " +
                                         "ON old_patients.doctor_id = doctors.doctor_id " +
                                         "WHERE old_patients.full_name LIKE ?";
 
@@ -479,7 +479,7 @@ public class patientPortal_Reception extends JFrame {
 
                         Connection con = DBconnection.getConnection();
 
-                        String query = "SELECT * FROM doctors";
+                        String query = "SELECT * FROM doctor_details";
 
                         PreparedStatement pst = con.prepareStatement(query);
 
@@ -523,7 +523,7 @@ public class patientPortal_Reception extends JFrame {
 
                                                         Connection con = DBconnection.getConnection();
 
-                                                        String query = "SELECT * FROM doctors " +
+                                                        String query = "SELECT * FROM doctor_details " +
                                                                         "WHERE full_name LIKE ? " +
                                                                         "OR specialization LIKE ?";
 
