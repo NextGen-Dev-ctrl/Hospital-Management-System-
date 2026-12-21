@@ -195,7 +195,11 @@ public class Injection_Nurse extends JFrame {
 
                 injectionModel = new DefaultTableModel(
                                 injectionColumns,
-                                0);
+                                0) {
+                        public boolean isCellEditable(int row, int column) {
+                                return false;
+                        }
+                };
 
                 injectionTable = new JTable(injectionModel);
 
@@ -332,7 +336,8 @@ public class Injection_Nurse extends JFrame {
 
                                 String checkQuery = "SELECT prescriptions.*, medicines.medicine_type " +
                                                 "FROM prescriptions " +
-                                                "JOIN medicines ON medicines.medicine_name = prescriptions.medicine_name " +
+                                                "JOIN medicines ON medicines.medicine_name = prescriptions.medicine_name "
+                                                +
                                                 "WHERE prescriptions.prescription_id = ?";
 
                                 PreparedStatement checkPst = con.prepareStatement(checkQuery);
@@ -357,8 +362,10 @@ public class Injection_Nurse extends JFrame {
                                                         &&
                                                         nurseStatus.equalsIgnoreCase("Completed")) {
 
-                                                String insertOldQuery = "UPDATE prescriptions p JOIN (SELECT ? AS prescription_id, ? AS patient_id, ? AS medicine_name, " +
-                                                                "? AS dosage, ? AS frequency, ? AS prescribed_by, ? AS medicine_type, " +
+                                                String insertOldQuery = "UPDATE prescriptions p JOIN (SELECT ? AS prescription_id, ? AS patient_id, ? AS medicine_name, "
+                                                                +
+                                                                "? AS dosage, ? AS frequency, ? AS prescribed_by, ? AS medicine_type, "
+                                                                +
                                                                 "? AS nurse_status, ? AS status) v " +
                                                                 "ON v.prescription_id = p.prescription_id " +
                                                                 "SET p.completed_at = NOW()";

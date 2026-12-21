@@ -172,7 +172,11 @@ public class NurseDashboard extends JFrame {
                                 "Nurse Status"
                 };
 
-                patientModel = new DefaultTableModel(patientColumns, 0);
+                patientModel = new DefaultTableModel(patientColumns, 0) {
+                        public boolean isCellEditable(int row, int column) {
+                                return false;
+                        }
+                };
 
                 patientTable = new JTable(patientModel);
 
@@ -537,8 +541,7 @@ public class NurseDashboard extends JFrame {
                                 new LoginUI();
 
                                 dispose();
-                        }
-                        else {
+                        } else {
                                 setActiveButton(pendingBtn);
                         }
                 });
@@ -557,9 +560,10 @@ public class NurseDashboard extends JFrame {
 
                         String query = "SELECT patients.*, doctors.full_name AS doctor_name " +
                                         "FROM patients " +
-                                        "LEFT JOIN doctors " +
+                                        "LEFT JOIN doctor_details doctors " +
                                         "ON patients.doctor_id = doctors.doctor_id " +
-                                        "WHERE nurse_status = 'Pending'";
+                                        "WHERE patients.nurse_status = 'Pending' " +
+                                        "AND patients.completed_at IS NULL";
 
                         PreparedStatement pst = con.prepareStatement(query);
 
@@ -639,10 +643,11 @@ public class NurseDashboard extends JFrame {
 
                         String query = "SELECT patients.*, doctors.full_name AS doctor_name " +
                                         "FROM patients " +
-                                        "LEFT JOIN doctors " +
+                                        "LEFT JOIN doctor_details doctors " +
                                         "ON patients.doctor_id = doctors.doctor_id " +
                                         "WHERE patients.full_name LIKE ? " +
-                                        "AND patients.nurse_status = 'Pending'";
+                                        "AND patients.nurse_status = 'Pending' " +
+                                        "AND patients.completed_at IS NULL";
 
                         PreparedStatement pst = con.prepareStatement(query);
 

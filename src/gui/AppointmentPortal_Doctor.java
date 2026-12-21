@@ -199,7 +199,11 @@ public class AppointmentPortal_Doctor extends JFrame {
                                 "<html>Nurse<br>Status</html>"
                 };
 
-                model = new DefaultTableModel(columns, 0);
+                model = new DefaultTableModel(columns, 0) {
+                        public boolean isCellEditable(int row, int column) {
+                                return false;
+                        }
+                };
 
                 appointmentTable = new JTable(model);
 
