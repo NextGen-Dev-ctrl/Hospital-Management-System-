@@ -92,7 +92,7 @@ public class LoginUI extends JFrame {
                 passwordField.setForeground(Color.BLACK);
                 passwordField.setHint(" Enter Password");
 
-                String[] roles = { "Admin", "Doctor", "Receptionist", "Nurse" };
+                String[] roles = { "Admin", "Doctor", "Receptionist", "Nurse", "Pharmacy" };
                 RoundedComboBox<String> roleBox = new RoundedComboBox<>(roles);
                 roleBox.setBounds(25, 300, 340, 50);
                 roleBox.setFont(new Font("Segoe UI", Font.BOLD, 12));
@@ -277,6 +277,19 @@ public class LoginUI extends JFrame {
 
                                                                 dispose();
                                                         }
+                                                }
+                                                // PHARMACY LOGIN
+                                                else if (role.equals("Pharmacy")) {
+
+                                                        int pharmacyId = rs.getInt("id");
+
+                                                        String pharmacyName = rs.getString("fullname");
+
+                                                        new PharmacyPanel(
+                                                                        pharmacyId,
+                                                                        pharmacyName);
+
+                                                        dispose();
                                                 }
                                                 // OTHER ROLES
                                                 else {
