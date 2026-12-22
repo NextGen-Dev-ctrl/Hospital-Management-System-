@@ -195,7 +195,11 @@ public class patientPortal_Reception extends JFrame {
                                 "Completed At"
                 };
 
-                model = new DefaultTableModel(columns, 0);
+                model = new DefaultTableModel(columns, 0) {
+                        public boolean isCellEditable(int row, int column) {
+                                return false;
+                        }
+                };
 
                 patientTable = new JTable(model);
 
@@ -424,7 +428,11 @@ public class patientPortal_Reception extends JFrame {
                                 "Fee"
                 };
 
-                DefaultTableModel doctorModel = new DefaultTableModel(columns, 0);
+                DefaultTableModel doctorModel = new DefaultTableModel(columns, 0) {
+                        public boolean isCellEditable(int row, int column) {
+                                return false;
+                        }
+                };
 
                 JTable doctorTable = new JTable(doctorModel);
 

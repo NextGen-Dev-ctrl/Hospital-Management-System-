@@ -203,7 +203,11 @@ public class patientPortal_Doctor extends JFrame {
                                 "Completed At"
                 };
 
-                model = new DefaultTableModel(columns, 0);
+                model = new DefaultTableModel(columns, 0) {
+                        public boolean isCellEditable(int row, int column) {
+                                return false;
+                        }
+                };
 
                 patientTable = new JTable(model);
 
